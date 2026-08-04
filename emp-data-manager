@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Data Manager</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+        h1 { text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        tr:hover { background-color: #f5f5f5; }
+        form { display: none; margin-top: 20px; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0; }
+        button { padding: 10px 15px; margin: 5px 0; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        #regenerate-btn { margin-top: 20px; }
+        .employee-row { cursor: pointer; }
+    </style>
+  
+  
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "emp-data-manager",
+  "description": "Employee data management app with CRUD operations and mock data regeneration.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+</head>
+<body>
+    <h1>Employee Data Manager</h1>
+    <div id="employee-table"></div>
+    <form id="employee-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+        <label for="department">Department:</label>
+        <select id="department" required>
+            <option value="HR">HR</option>
+            <option value="IT">IT</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+        </select>
+        <label for="role">Role:</label>
+        <select id="role" required>
+            <option value="Manager">Manager</option>
+            <option value="Developer">Developer</option>
+            <option value="Analyst">Analyst</option>
+            <option value="Engineer">Engineer</option>
+            <option value="Intern">Intern</option>
+        </select>
+        <label for="salary">Salary:</label>
+        <input type="number" id="salary" min="50000" max="150000" required>
+        <button type="submit">Add Employee</button>
+    </form>
+    <button id="regenerate-btn">Regenerate Mock Data (100 employees)</button>
+
+    <script>
+        let employees = [];
+        function generateMockData() {
+            const departments = ['HR', 'IT', 'Finance', 'Marketing', 'Sales'];
+            const roles = ['Manager', 'Developer', 'Analyst', 'Engineer', 'Intern'];
+            for (let i = 0; i < 100; i++) {
+                employees.push({
+                    name: `Emp${i + 1}`,
+                    department: departments[Math.floor(Math.random() * departments.length)],
+                    role: roles[Math.floor(Math.random() * roles.length)],
+                    salary: Math.floor(50000 + Math.random() * 100000)
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            generateMockData();
+            renderTable();
+        });
+
+        function renderTable() {
+            const tableBody = document.getElementById('employee-table');
+            tableBody.innerHTML = `<tr><th>Name</th><th>Department</th><th>Role</th><th>Salary</th><th>Action</th></tr>`;
+            employees.forEach(employee => {
+                const row = document.createElement('tr');
+                row.className = 'employee-row';
+                row.innerHTML = `
+                    <td>${employee.name}</td>
+                    <td>${employee.department}</td>
+                    <td>${employee.role}</td>
+                    <td>${employee.salary}</td>
+                    <td>
+                        <button class="edit-btn">Edit</button>
+                        <button class="delete-btn">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        document.getElementById('employee-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const department = document.getElementById('department').value;
+            const role = document.getElementById('role').value;
+            const salary = parseInt(document.getElementById('salary').value);
+            employees.push({ name, department, role, salary });
+            renderTable();
+            this.reset();
+        });
+
+        document.getElementById('regenerate-btn').addEventListener('click', function() {
+            if (confirm('This will reset all employees to 100 mock entries. Proceed?')) {
+                generateMockData();
+                renderTable();
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('delete-btn')) {
+                const row = e.target.closest('.employee-row');
+                const index = Array.from(document.querySelectorAll('.employee-row')).indexOf(row);
+                employees.splice(index, 1);
+                renderTable();
+            } else if (e.target.classList.contains('edit-btn')) {
+                const row = e.target.closest('.employee-row');
+                document.getElementById('name').value = row.cells[0].textContent;
+                document.getElementById('department').value = row.cells[1].textContent;
+                document.getElementById('role').value = row.cells[2].textContent;
+                document.getElementById('salary').value = row.cells[3].textContent;
+                document.getElementById('employee-form').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
