@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Analyzer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .chart-container {
+            display: block;
+            width: 100%;
+            height: 350px;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 150px;
+            margin: 10px auto;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .axis-labels {
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+  
+  
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "step-analyzer",
+  "description": "Mock step counts for the past 7 days with refresh functionality.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+</head>
+<body>
+    <h1>Step Tracker</h1>
+    <div class="chart-container" id="chart-container"></div>
+    <button id="refresh-btn">Refresh Data</button>
+
+    <script>
+        function generateData() {
+            const days = Array.from({ length: 7 }, (_, i) => i + 1);
+            const steps = days.map((_, i) => Math.floor(5000 + Math.random() * 10000));
+            return { days, steps };
+        }
+
+        function drawChart({ days, steps }) {
+            const canvas = document.getElementById('chart-container');
+            const ctx = canvas.getContext('2d');
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Scale data to canvas
+            const stepRange = Math.max(...steps) - Math.min(...steps);
+            const yAxisLength = 100;
+            const stepPerPixel = (stepRange) / (yAxisLength * 0.8);
+
+            // Draw y-axis
+            ctx.beginPath();
+            ctx.moveTo(50, 250);
+            ctx.lineTo(50, 50);
+            ctx.strokeStyle = '#7f8c8d';
+            ctx.stroke();
+
+            // Draw x-axis
+            ctx.beginPath();
+            ctx.moveTo(50, 250);
+            ctx.lineTo(750, 250);
+            ctx.strokeStyle = '#7f8c8d';
+            ctx.stroke();
+
+            // Draw data points
+            ctx.fillStyle = '#2c3e50';
+            for (let i = 0; i < days.length; i++) {
+                const x = 50 + (i * (750 - 100) / 6);
+                const y = 250 - (steps[i] / stepRange) * (200);
+                
+                // Draw circle
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Draw line to next point
+                if (i < days.length - 1) {
+                    const nextX = 50 + ((i + 1) * (750 - 100) / 6);
+                    const nextY = 250 - (steps[i + 1] / stepRange) * (200);
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(nextX, nextY);
+                    ctx.strokeStyle = '#2ecc71';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // Initialize chart
+        const data = generateData();
+        drawChart(data);
+
+        // Handle refresh
+        document.getElementById('refresh-btn').addEventListener('click', () => {
+            try {
+                const newData = generateData();
+                drawChart(newData);
+            } catch (error) {
+                console.error('Error refreshing data:', error);
+            }
+        });
+    </script>
+</body>
+</html>
