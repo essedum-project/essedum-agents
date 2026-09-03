@@ -1,0 +1,14 @@
+{
+  "id": "agent-001",
+  "name": "studio",
+  "type": "agent",
+  "version": "1.0.0",
+  "description": "Agent ",
+
+  "framework": {
+    "agentFramework": "langgraph",
+    "orchestration": "state-machine"
+  },
+
+  "owner": "team-network-ai"
+}
