@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Comparison App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; }
+        .container { display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .comparison-card { background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 10px; padding: 20px; width: 300px; }
+        h2 { text-align: center; font-size: 22px; }
+        .pros-cons { margin-top: 20px; }
+        .pros, .cons { list-style: none; padding: 0; }
+        .pro { color: green; }
+        .con { color: red; }
+        button { margin: 20px auto; display: block; padding: 10px 15px; background: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        @media (max-width: 600px) { .comparison-card { width: calc(100% - 40px); } }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "market-comparison-tool",
+  "description": "A tool to compare two market-friendly MCPs with pros and cons.",
+  "width": 600,
+  "height": 400,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Build a React app named 'Market Comparison App' to compare 2 market-friendly MCP (Multi-Channel Products) and display their pros and cons using mock data.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <div class="comparison-card">
+            <h2>Market Comparison App</h2>
+            <div class="mcp">
+                <h3>MCP 1</h3>
+                <ul class="pros-cons">
+                    <h4>Pros</h4>
+                    <ul class="pros"></ul>
+                    <h4>Cons</h4>
+                    <ul class="cons"></ul>
+                </ul>
+            </div>
+            <div class="mcp">
+                <h3>MCP 2</h3>
+                <ul class="pros-cons">
+                    <h4>Pros</h4>
+                    <ul class="pros"></ul>
+                    <h4>Cons</h4>
+                    <ul class="cons"></ul>
+                </ul>
+            </div>
+            <button id="compare-btn">Compare MCPs</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('compare-btn').addEventListener('click', function() {
+            const mcp1 = {
+                name: 'MCP 1',
+                pros: ['Easy to use', 'Affordable pricing', 'Good customer support'],
+                cons: ['Limited features', 'No mobile app']
+            };
+            const mcp2 = {
+                name: 'MCP 2',
+                pros: ['Feature-rich', 'Great integrations'],
+                cons: ['Expensive', 'Steeper learning curve']
+            };
+            displayComparison(mcp1, mcp2);
+        });
+
+        function displayComparison(mcp1, mcp2) {
+            // Clear previous results
+            const prosMCP1 = document.querySelectorAll('.mcp:nth-child(1) .pros')[0];
+            const consMCP1 = document.querySelectorAll('.mcp:nth-child(1) .cons')[0];
+            const prosMCP2 = document.querySelectorAll('.mcp:nth-child(2) .pros')[0];
+            const consMCP2 = document.querySelectorAll('.mcp:nth-child(2) .cons')[0];
+            prosMCP1.innerHTML = '';
+            consMCP1.innerHTML = '';
+            prosMCP2.innerHTML = '';
+            consMCP2.innerHTML = '';
+
+            // Populate pros and cons for MCP 1
+            mcp1.pros.forEach(pro => {
+                const li = document.createElement('li');
+                li.className = 'pro';
+                li.textContent = pro;
+                prosMCP1.appendChild(li);
+            });
+            mcp1.cons.forEach(con => {
+                const li = document.createElement('li');
+                li.className = 'con';
+                li.textContent = con;
+                consMCP1.appendChild(li);
+            });
+
+            // Populate pros and cons for MCP 2
+            mcp2.pros.forEach(pro => {
+                const li = document.createElement('li');
+                li.className = 'pro';
+                li.textContent = pro;
+                prosMCP2.appendChild(li);
+            });
+            mcp2.cons.forEach(con => {
+                const li = document.createElement('li');
+                li.className = 'con';
+                li.textContent = con;
+                consMCP2.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
