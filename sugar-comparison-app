@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar Comparison App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        .drink {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .chart {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .bar {
+            display: inline-block;
+            width: 30%;
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            transition: height 0.3s ease;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "sugar-comparison-app",
+  "description": "Compare the sugar content of different soft drinks with visual charts.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a React app named 'Sugar Comparison App' that displays and compares the sugar percentage in three different soft drinks using mock data. The app should have the following features: 1. A user-friendly interface that presents the soft drinks and their respective sugar percentages. 2. A visual representation (like a bar chart) to compare the sugar content of the drinks. 3. A brief description of each soft drink. 4. The ability for users to refresh the data to simulate changes in sugar content.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Sugar Comparison App</h1>
+        <div id="drinks-list"></div>
+        <div class="chart" id="chart"></div>
+        <button id="refresh-button">Refresh Data</button>
+    </div>
+    <script>
+        const drinks = [
+            { name: 'Cola', sugar: 39, description: 'A classic dark soda with a sweet, caramel flavor.' },
+            { name: 'Lemonade', sugar: 28, description: 'A refreshing citrus drink made from lemons.' },
+            { name: 'Orange Soda', sugar: 41, description: 'A sweet, bubbly drink with a vibrant orange flavor.' }
+        ];
+
+        function renderDrinks() {
+            const drinksList = document.getElementById('drinks-list');
+            drinksList.innerHTML = '';
+            drinks.forEach(drink => {
+                const drinkDiv = document.createElement('div');
+                drinkDiv.className = 'drink';
+                drinkDiv.innerHTML = `<strong>${drink.name}</strong><br>${drink.description}<br>Sugar content: ${drink.sugar}g`;
+                drinksList.appendChild(drinkDiv);
+            });
+        }
+
+        function renderChart() {
+            const chart = document.getElementById('chart');
+            chart.innerHTML = '';
+            drinks.forEach(drink => {
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = drink.sugar * 2 + 'px'; // Scale for visualization
+                bar.innerText = drink.sugar + 'g';
+                chart.appendChild(bar);
+            });
+        }
+
+        function refreshData() {
+            drinks.forEach(drink => {
+                drink.sugar = Math.floor(Math.random() * 51); // New random sugar values between 0 and 50
+            });
+            renderDrinks();
+            renderChart();
+        }
+
+        document.getElementById('refresh-button').addEventListener('click', refreshData);
+
+        // Initial render
+        renderDrinks();
+        renderChart();
+    </script>
+</body>
+</html>

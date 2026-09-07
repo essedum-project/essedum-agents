@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        .steps-display {
+            font-size: 2em;
+            color: #4CAF50;
+            margin: 15px 0;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 1em;
+            color: white;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .chart {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        .bar {
+            background-color: #007BFF;
+            height: 100%;
+            transition: height 0.3s;
+        }
+        .bar-label {
+            font-size: 0.8em;
+            color: #555;
+        }
+        .total-steps {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "step-tracker",
+  "description": "Interactive step tracker with mock data, daily and weekly view, and reset functionality.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+**Product Requirements Document (PRD) for Step Tracker App**
+
+**Overview**: The Step Tracker is an interactive application that tracks daily and weekly steps using mock data, allowing users to visualize their progress.
+
+**Key Features:**  
+1. Display daily steps with mock data.  
+2. Show total steps for the week.  
+3. Visualize weekly steps using a bar chart.  
+4. Allow users to reset the mock data.
+
+**User Interface:**  
+- The app features a clean, modern design with responsive layout.  
+- The chart visualizes step counts for the week and dynamically updates as data changes.
+
+**Technical Requirements:**  
+- Built using HTML, CSS, and vanilla JavaScript.  
+- No external JavaScript libraries.  
+- All assets must be loaded from trusted CDNs.
+
+**Error Handling:**  
+- The application will handle errors such as data loading issues gracefully, with appropriate user messaging.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Step Tracker</h1>
+        <div class="steps-display" id="currentSteps">Daily Steps: 0</div>
+        <div class="total-steps" id="totalSteps">Total Steps This Week: 0</div>
+        <button id="resetButton">Reset Steps</button>
+        <div class="chart" id="stepsChart"></div>
+    </div>
+
+    <script>
+        const currentStepsDisplay = document.getElementById('currentSteps');
+        const totalStepsDisplay = document.getElementById('totalSteps');
+        const resetButton = document.getElementById('resetButton');
+        const stepsChart = document.getElementById('stepsChart');
+
+        let dailySteps = 0;
+        let weeklySteps = [];
+
+        function generateMockData() {
+            dailySteps = Math.floor(Math.random() * 5000) + 5000;
+            currentStepsDisplay.innerText = `Daily Steps: ${dailySteps}`;
+            updateWeeklySteps();
+            renderChart();
+            updateTotalSteps();
+        }
+
+        function updateWeeklySteps() {
+            const today = new Date().getDay(); // 0 = Sunday, 1 = Monday, etc.
+            if (weeklySteps.length < 7) {
+                weeklySteps.splice(today, 1, dailySteps);
+            } else {
+                weeklySteps[today] = dailySteps;
+            }
+        }
+
+        function renderChart() {
+            stepsChart.innerHTML = '';
+            weeklySteps.forEach((steps, index) => {
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = steps / 100 + 'px'; // Simple bar height scaling
+                bar.innerHTML = `<div class='bar-label'>${steps}</div>`;
+                stepsChart.appendChild(bar);
+            });
+        }
+
+        function updateTotalSteps() {
+            const totalSteps = weeklySteps.reduce((acc, curr) => acc + (curr || 0), 0);
+            totalStepsDisplay.innerText = `Total Steps This Week: ${totalSteps}`;
+        }
+
+        resetButton.addEventListener('click', () => {
+            dailySteps = 0;
+            currentStepsDisplay.innerText = `Daily Steps: 0`;
+            weeklySteps = [];
+            stepsChart.innerHTML = '';
+            totalStepsDisplay.innerText = `Total Steps This Week: 0`;
+        });
+
+        // Initial data generation
+        generateMockData();
+    </script>
+</body>
+</html>

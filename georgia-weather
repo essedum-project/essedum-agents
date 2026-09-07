@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgia Weather</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e0f7fa;
+        }
+        .weather-app {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+        }
+        .weather-header {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .weather-info {
+            margin: 10px 0;
+        }
+        .weather-info span {
+            display: block;
+            font-size: 18px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "georgia-weather",
+  "description": "Displays Georgia weather for the next 4 hours with mock data.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Updated weather app displaying Georgia's weather for the next 4 hours using mock data. The app presents temperature, humidity, and chance of precipitation. It now includes error handling if no data is available.
+  </script>
+</head>
+<body>
+    <div class="weather-app">
+        <div class="weather-header">Weather in Georgia</div>
+        <div id="error-message" class="error"></div>
+        <div id="weather-data">
+            <div class="weather-info" id="temperature">Loading...</div>
+            <div class="weather-info" id="humidity">Loading...</div>
+            <div class="weather-info" id="precipitation">Loading...</div>
+        </div>
+    </div>
+    <script>
+        // Mock weather data
+        const weatherData = [
+            {hour: 0, temp: 78, humidity: 65, precipitation: 10},
+            {hour: 1, temp: 76, humidity: 66, precipitation: 5},
+            {hour: 2, temp: 75, humidity: 67, precipitation: 0},
+            {hour: 3, temp: 74, humidity: 68, precipitation: 20}
+        ];
+        
+        function displayWeather() {
+            const temperature = document.getElementById('temperature');
+            const humidity = document.getElementById('humidity');
+            const precipitation = document.getElementById('precipitation');
+            const errorMessage = document.getElementById('error-message');
+
+            try {
+                if (weatherData.length === 0) {
+                    throw new Error('No weather data available.');
+                }
+                const currentWeather = weatherData[0]; // Display only the current hour's weather
+                temperature.innerHTML = `Temperature: ${currentWeather.temp}°F`;
+                humidity.innerHTML = `Humidity: ${currentWeather.humidity}%`;
+                precipitation.innerHTML = `Chance of Precipitation: ${currentWeather.precipitation}%`;
+            } catch (error) {
+                errorMessage.textContent = 'Error loading weather data.';
+                console.error(error);
+            }
+        }
+
+        // Initial call to display weather data
+        displayWeather();
+    </script>
+</body>
+</html>
