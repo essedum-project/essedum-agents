@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Protein Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f7f9fc;
+        }
+        header {
+            background-color: #4caf50;
+            color: white;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            border-radius: 8px;
+        }
+        section {
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #4caf50;
+        }
+        .recipe {
+            background-color: #e8f5e9;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .button {
+            background-color: #4caf50;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        @media (max-width: 600px) {
+            main { 
+                padding: 10px;
+            }
+            .button {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "plant-protein-guide",
+  "description": "An interactive guide to plant-based protein sources, benefits, and recipes.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a React app that showcases the benefits of plant protein. The app should provide information on various plant-based protein sources, their nutritional values, and health benefits. It should include sections for different types of plant proteins (like legumes, nuts, seeds, and grains), recipes featuring these proteins, and insights on how to incorporate them into daily meals. Visuals and interactive elements should enhance user engagement, making the information accessible and appealing.
+  </script>
+</head>
+<body>
+    <header>
+        <h1>Explore Plant Protein</h1>
+    </header>
+    <main>
+        <section id="protein-sources">
+            <h2>Plant-Based Protein Sources</h2>
+            <ul>
+                <li>Legumes: Lentils, chickpeas, and beans.</li>
+                <li>Nuts: Almonds, walnuts, and cashews.</li>
+                <li>Seeds: Chia seeds, hemp seeds, and flaxseeds.</li>
+                <li>Grains: Quinoa, brown rice, and oats.</li>
+            </ul>
+        </section>
+        <section id="nutritional-values">
+            <h2>Nutritional Values</h2>
+            <p>Plant proteins are rich in fiber, vitamins, and essential minerals.</p>
+        </section>
+        <section id="health-benefits">
+            <h2>Health Benefits</h2>
+            <p>Consuming plant protein can aid in weight management, improve heart health, and may lower the risk of chronic diseases.</p>
+        </section>
+        <section id="recipes">
+            <h2>Recipes</h2>
+            <div class="recipe">
+                <h3>Lentil Salad</h3>
+                <p>A hearty salad with lentils, diced vegetables, and a vinaigrette dressing.</p>
+                <button class="button" onclick="toggleRecipeDetails('lentil')">View Recipe</button>
+                <div id="lentil-details" style="display:none;">
+                    <p><strong>Ingredients:</strong> Lentils, cucumbers, tomatoes, red onion, olive oil, vinegar.</p>
+                    <p><strong>Instructions:</strong> Cook lentils and mix with chopped vegetables. Dress with olive oil and vinegar.</p>
+                </div>
+            </div>
+            <div class="recipe">
+                <h3>Chickpea Curry</h3>
+                <p>A flavorful curry made with chickpeas and spices.</p>
+                <button class="button" onclick="toggleRecipeDetails('chickpea')">View Recipe</button>
+                <div id="chickpea-details" style="display:none;">
+                    <p><strong>Ingredients:</strong> Chickpeas, coconut milk, curry paste, spinach.</p>
+                    <p><strong>Instructions:</strong> Cook chickpeas and coconut milk with spices; add spinach before serving.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        function toggleRecipeDetails(recipe) {
+            const details = document.getElementById(recipe + '-details');
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+            } else {
+                details.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
