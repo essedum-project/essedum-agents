@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Benefits Showcase</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f9f9f9;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+            color: #c0392b;
+        }
+        section {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #27ae60;
+        }
+        .fun-facts {
+            font-style: italic;
+            color: #8e44ad;
+        }
+        .recipe {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "apple-benefits-showcase",
+  "description": "An interactive showcase of the benefits, recipes, and fun facts about apples.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a React app named 'Apple Benefits Showcase' that highlights the benefits of apples. The app should have the following features: 1. A homepage displaying an overview of apple benefits with attractive visuals. 2. Sections for nutritional information, health benefits, and recipes using apples. 3. A section for fun apple facts. 4. Basic mock data to demonstrate functionality in each section.
+  </script>
+</head>
+<body>
+    <h1>Apple Benefits Showcase</h1>
+
+    <section>
+        <h2>Overview of Benefits</h2>
+        <p>Apples are a nutritional powerhouse packed with vitamins, fiber, and antioxidants. Enjoy a variety of health benefits by including apples in your diet!</p>
+    </section>
+
+    <section>
+        <h2>Nutritional Information</h2>
+        <ul>
+            <li>Calories: 52</li>
+            <li>Carbohydrates: 14g</li>
+            <li>Fiber: 2.4g</li>
+            <li>Vitamin C: 7% of the DV</li>
+            <li>Potassium: 6% of the DV</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Health Benefits</h2>
+        <ul>
+            <li>Supports heart health</li>
+            <li>Helps with weight management</li>
+            <li>May reduce the risk of diabetes</li>
+            <li>Promotes gut health</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Recipes</h2>
+        <div class="recipe">Apple Pie</div>
+        <div class="recipe">Cinnamon Baked Apples</div>
+        <div class="recipe">Apple Salad</div>
+        <div class="recipe">Apple Smoothie</div>
+    </section>
+
+    <section>
+        <h2>Fun Apple Facts</h2>
+        <p class="fun-facts">Did you know? An apple tree can produce up to 400 apples in a year!</p>
+        <p class="fun-facts">There are over 7,500 different types of apples grown worldwide!</p>
+    </section>
+
+    <script>
+        // Basic data handling and interactivity can be added here
+        console.log('Apple Benefits Showcase loaded!');
+    </script>
+</body>
+</html>
