@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed to Plant Guide</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .seed-item {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 10px 0;
+            padding: 10px;
+            transition: background 0.3s;
+        }
+        .seed-item:hover {
+            background: #e9f5ff;
+        }
+        .seed-name {
+            font-weight: 700;
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "seed-to-plant-guide",
+  "description": "Interactive guide showing seeds and their corresponding plants.",
+  "width": 600,
+  "height": 400,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+# Product Requirements Document (PRD)
+
+## Overview
+Create an interactive web application that serves as a guide to show what seeds grow into which plants. The application will use mock data to display information regarding four unique seed and plant entries.
+
+## Features
+- Display a list of seeds along with their corresponding plant names.
+- Hover effect to highlight each seed entry for better interaction.
+- Responsive design to ensure usability across different devices.
+
+## User Interface
+- A clean, modern, and intuitive layout with a focus on user experience.
+
+## Data
+- The application will show the following seed to plant pairs:
+  - Tomato -> Solanum lycopersicum
+  - Carrot -> Daucus carota
+  - Basil -> Ocimum basilicum
+  - Sunflower -> Helianthus annuus
+
+## Technical Requirements
+- JavaScript must be implemented using vanilla JS without any external library.
+- The CSS must be embedded within the HTML for self-containment.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Seed to Plant Guide</h1>
+        <div id="seedContainer"></div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const seeds = [
+                { seed: 'Tomato', plant: 'Solanum lycopersicum' },
+                { seed: 'Carrot', plant: 'Daucus carota' },
+                { seed: 'Basil', plant: 'Ocimum basilicum' },
+                { seed: 'Sunflower', plant: 'Helianthus annuus' }
+            ];
+
+            const seedContainer = document.getElementById('seedContainer');
+
+            seeds.forEach(item => {
+                const seedDiv = document.createElement('div');
+                seedDiv.className = 'seed-item';
+                seedDiv.innerHTML = `<span class='seed-name'>${item.seed}</span>: ${item.plant}`;
+                seedContainer.appendChild(seedDiv);
+            });
+        });
+    </script>
+</body>
+</html>
