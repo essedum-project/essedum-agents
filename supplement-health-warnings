@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplement Health Warnings</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #5d9ecf;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4a8bb4;
+        }
+        .warnings {
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "supplement-health-warnings",
+  "description": "An AI Agent app that provides health warnings for various supplements.",
+  "width": 600,
+  "height": 400,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create an AI Agent app that provides health warnings associated with consuming supplements. The app should use unique mock data to illustrate potential side effects or health warnings of various supplements. The features should include a user-friendly interface, a search function for different supplements, and a display of health warnings based on the selected supplement.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Supplement Health Warnings</h1>
+        <input type="text" id="supplementInput" placeholder="Enter supplement name..." />
+        <button id="checkWarning">Check Warning</button>
+        <div class="warnings" id="warningsDisplay"></div>
+    </div>
+    <script>
+        const data = {
+            "Vitamin A": "Excessive intake may lead to liver damage and headaches.",
+            "Vitamin D": "Too much can result in nausea and kidney stones.",
+            "Iron": "Overdose can cause digestive issues and iron overload disorders.",
+            "Calcium": "High levels may cause kidney stones and impaired absorption of other minerals.",
+            "Fish Oil": "May increase bleeding risk, especially in high doses.",
+            "Magnesium": "Excessive magnesium can lead to diarrhea and nausea.",
+            "Zinc": "Can cause nausea and impair immune function at high doses.",
+        };
+
+        document.getElementById('checkWarning').addEventListener('click', function() {
+            const input = document.getElementById('supplementInput').value;
+            const warning = data[input] || 'No warnings available for this supplement or invalid input.';
+            document.getElementById('warningsDisplay').innerText = warning;
+        });
+    </script>
+</body>
+</html>
