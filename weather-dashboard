@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f4f8;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            display: none;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "weather-dashboard",
+  "description": "A simple weather dashboard to check mock weather data, displaying temperature and conditions.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Weather Checker application using Node.js and React.js with mock data. The app should include features for checking the weather, displaying temperature and conditions, and provide a user-friendly interface. Additionally, create all necessary files for deployment with a Dockerfile.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather Dashboard</h1>
+        <input type="text" id="city" placeholder="Enter city name" />
+        <button id="checkWeather">Check Weather</button>
+        <div class="result" id="result"> 
+            <h2 id="temperature"></h2>
+            <p id="conditions"></p>
+        </div>
+        <p class="error" id="error"></p>
+    </div>
+    <script>
+        document.getElementById('checkWeather').addEventListener('click', function() {
+            const city = document.getElementById('city').value;
+            const resultDiv = document.getElementById('result');
+            const errorDiv = document.getElementById('error');
+            resultDiv.style.display = 'none';
+            errorDiv.innerText = '';
+            if (!city) {
+                errorDiv.innerText = 'Please enter a city name.';
+                return;
+            }
+            // Mock weather data
+            const mockWeatherData = {
+                'New York': { temperature: '15°C', conditions: 'Sunny' },
+                'Los Angeles': { temperature: '22°C', conditions: 'Clear' },
+                'Chicago': { temperature: '10°C', conditions: 'Cloudy' },
+            };
+            if (mockWeatherData[city]) {
+                const weather = mockWeatherData[city];
+                document.getElementById('temperature').innerText = weather.temperature;
+                document.getElementById('conditions').innerText = weather.conditions;
+                resultDiv.style.display = 'block';
+            } else {
+                errorDiv.innerText = 'City not found. Please try another.';
+            }
+        });
+    </script>
+</body>
+</html>
