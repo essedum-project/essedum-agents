@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <title>Seeds Information Showcase</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        .seed-item {
+            margin: 15px 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .seed-header {
+            font-size: 1.5em;
+            margin: 0;
+        }
+        .seed-benefits, .seed-uses {
+            font-size: 0.9em;
+            margin: 5px 0;
+            color: #666;
+        }
+        @media (max-width: 600px) {
+            .seed-header {
+                font-size: 1.2em;
+            }
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "seeds-info-showcase",
+  "description": "Interactive app showcasing seed benefits and uses.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+**Product Requirements Document (PRD)**
+
+**Title:** Seeds Information Showcase App
+
+**Overview:**
+An interactive application designed to showcase the benefits and uses of various seeds, presented in a clean and responsive layout.
+
+**Features:**
+- Displays a list of seeds with their respective benefits and uses.
+- Utilizes modern design with a user-friendly interface.
+- Responsive layout that adjusts across different screen sizes.
+- Includes proper error handling to display messages when issues arise.
+
+**User Experience:**
+The app presents information in clear sections, allowing users to easily navigate through seed details, enhancing engagement and understanding.
+
+**Technical Requirements:**
+- Built using semantic HTML5 and vanilla JavaScript.
+- Embedded styles and scripts, with no external JS libraries.
+- Capable of handling errors during rendering.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Seeds Information Showcase</h1>
+        <div id="seed-list"></div>
+        <div id="error-message" class="error"></div>
+    </div>
+    <script>
+        const seeds = [
+            {
+                name: 'Chia Seeds',
+                benefits: 'Rich in Omega-3 fatty acids, high in fiber, and protein.',
+                uses: 'Added to smoothies, yogurt, and baked goods.'
+            },
+            {
+                name: 'Flaxseeds',
+                benefits: 'High in Omega-3s, supports heart health, rich in lignans.',
+                uses: 'Ground into powder or added whole to cereals and salads.'
+            },
+            {
+                name: 'Pumpkin Seeds',
+                benefits: 'High in magnesium, improves heart health, packed with antioxidants.',
+                uses: 'Snacking, baking, or adding to salads.'
+            },
+            {
+                name: 'Sunflower Seeds',
+                benefits: 'High in vitamin E, magnesium, and selenium, promotes healthy skin.',
+                uses: 'Topping for salads, granola, or eaten raw.'
+            }
+        ];
+
+        const seedListElement = document.getElementById('seed-list');
+        const errorMessageElement = document.getElementById('error-message');
+
+        function renderSeeds() {
+            seedListElement.innerHTML = '';
+            seeds.forEach(seed => {
+                const seedItem = document.createElement('div');
+                seedItem.className = 'seed-item';
+                seedItem.innerHTML = `<h2 class='seed-header'>${seed.name}</h2><p class='seed-benefits'>Benefits: ${seed.benefits}</p><p class='seed-uses'>Uses: ${seed.uses}</p>`;
+                seedListElement.appendChild(seedItem);
+            });
+        }
+
+        function handleError(error) {
+            errorMessageElement.textContent = 'Error: ' + error;
+        }
+
+        try {
+            window.onload = renderSeeds;
+        } catch (error) {
+            handleError(error);
+        }
+    </script>
+</body>
+</html>
