@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYC Weather Info</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .app-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .weather-info {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        .loading {
+            display: none;
+            font-size: 16px;
+            color: #555;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "nyc-weather-info",
+  "description": "A simple weather checker app displaying mock weather data for NYC.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Weather Checker App that displays weather information for New York City using mock data.
+  </script>
+</head>
+<body>
+    <div class="app-container">
+        <h1>NYC Weather Info</h1>
+        <p class="loading">Loading weather data...</p>
+        <div class="weather-info"></div>
+        <button id="get-weather">Get Weather Info</button>
+        <div class="error"></div>
+    </div>
+    <script>
+        document.getElementById('get-weather').onclick = function() {
+            const loading = document.querySelector('.loading');
+            const weatherInfo = document.querySelector('.weather-info');
+            const errorDiv = document.querySelector('.error');
+            errorDiv.textContent = ''; // Clear previous errors
+            loading.style.display = 'block';
+            weatherInfo.textContent = ''; // Clear previous data
+
+            // Mock data for weather info
+            setTimeout(() => {
+                loading.style.display = 'none';
+                try {
+                    const mockData = {
+                        city: 'New York City',
+                        temperature: '75°F',
+                        condition: 'Sunny',
+                        humidity: '60%',
+                    };
+                    weatherInfo.innerHTML = `<strong>City:</strong> ${mockData.city}<br>
+                                               <strong>Temperature:</strong> ${mockData.temperature}<br>
+                                               <strong>Condition:</strong> ${mockData.condition}<br>
+                                               <strong>Humidity:</strong> ${mockData.humidity}`;
+                } catch (error) {
+                    throw new Error('Failed to load weather data.');
+                }
+            }, 1000); // Simulate network delay
+        };
+    </script>
+</body>
+</html>
