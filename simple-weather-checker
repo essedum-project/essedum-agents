@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Weather Checker</title>
+    <link href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap' rel='stylesheet'>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .weather-info {
+            margin-top: 20px;
+            display: none;
+        }
+        .loading {
+            font-size: 16px;
+            color: #555;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "simple-weather-checker",
+  "description": "A weather checker app displaying mock data with an interactive UI.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+## Product Requirements Document (PRD)
+
+### Title
+Weather Checker Application
+
+### Goal
+Create a weather checker app that retrieves and displays weather data using mock data.
+
+### Features
+- Interactive user interface using HTML, CSS, and JavaScript.
+- Button to check the weather, which simulates an API call and displays mock data after a delay.
+- Display information such as city name, temperature, and weather conditions.
+- Loading indicator while fetching weather information.
+
+### Technical Requirements
+- Build a standalone, single-file HTML application.
+- Use semantic HTML5 elements for the structure.
+- Ensure responsiveness across different devices and screen sizes.
+- Include error handling to manage unexpected user inputs (if any).
+- Provide a Dockerfile for containerization of the app (assumed to be included in the environments).
+
+### Notes
+This app does not require a backend and works entirely with mock data for the demonstration.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather Checker</h1>
+        <button id="getWeatherBtn">Check Weather</button>
+        <div class="weather-info" id="weatherInfo">
+            <h2 id="city">City: </h2>
+            <p id="temperature">Temperature: </p>
+            <p id="conditions">Conditions: </p>
+        </div>
+        <p class="loading" id="loading" style="display: none;">Loading...</p>
+    </div>
+    <script>
+        document.getElementById('getWeatherBtn').addEventListener('click', function() {
+            const loading = document.getElementById('loading');
+            const weatherInfo = document.getElementById('weatherInfo');
+            loading.style.display = 'block';
+            weatherInfo.style.display = 'none';
+
+            // Simulating an API call with mock data
+            setTimeout(function() {
+                loading.style.display = 'none';
+                weatherInfo.style.display = 'block';
+                document.getElementById('city').innerText = 'City: Example City';
+                document.getElementById('temperature').innerText = 'Temperature: 25°C';
+                document.getElementById('conditions').innerText = 'Conditions: Sunny';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
