@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .fruit-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .fruit-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            padding: 15px;
+            width: 250px;
+            transition: transform 0.2s;
+        }
+        .fruit-card:hover {
+            transform: translateY(-5px);
+        }
+        .fruit-name {
+            font-size: 1.5em;
+            margin: 0.5em 0;
+        }
+        .pros, .cons {
+            margin: 10px 0;
+        }
+        @media (max-width: 600px) {
+            .fruit-card {
+                width: 100%;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "fruit-analyzer",
+  "description": "An interactive app that analyzes the pros and cons of various fruits.",
+  "width": 800,
+  "height": 600,
+  "resizable": true,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a simple React app that analyzes the pros and cons of 26 different fruits. The app should display information in a user-friendly manner and include unique mock data for each fruit.
+  </script>
+</head>
+<body>
+    <h1>Fruit Analyzer</h1>
+    <div class="fruit-container" id="fruit-container"></div>
+
+    <script>
+        const fruits = [
+            { name: 'Apple', pros: ['Rich in fiber', 'Good for heart health'], cons: ['May cause allergies'] },
+            { name: 'Banana', pros: ['High in potassium', 'Easily digestible'], cons: ['High in sugar content'] },
+            { name: 'Cherry', pros: ['High in antioxidants', 'Supports sleep quality'], cons: ['Seasonal availability'] },
+            { name: 'Date', pros: ['Rich in minerals', 'Natural sweetener'], cons: ['Very calorie-dense'] },
+            { name: 'Elderberry', pros: ['Supports immune system', 'Rich in vitamins'], cons: ['Not widely known'] },
+            { name: 'Fig', pros: ['High in calcium', 'Natural laxative'], cons: ['Can be high in sugar'] },
+            { name: 'Grape', pros: ['Good for hydration', 'High in vitamins C and K'], cons: ['Pesticide residues'] },
+            { name: 'Honeydew', pros: ['Refreshing taste', 'High in vitamin C'], cons: ['Short shelf life'] },
+            { name: 'Kiwi', pros: ['High in vitamin C', 'Supports digestion'], cons: ['Can be hard to peel'] },
+            { name: 'Lemon', pros: ['High in vitamin C', 'Good for skin health'], cons: ['Very acidic'] },
+            { name: 'Mango', pros: ['Rich in vitamins A and C', 'Unique flavor'], cons: ['Can be messy to eat'] },
+            { name: 'Nectarine', pros: ['Low in calories', 'Good for skin'], cons: ['May cause allergies'] },
+            { name: 'Orange', pros: ['High in vitamin C', 'Boosts immunity'], cons: ['Can be acidic'] },
+            { name: 'Papaya', pros: ['Good for digestion', 'Rich in antioxidants'], cons: ['May cause allergic reactions'] },
+            { name: 'Quince', pros: ['High in fiber', 'Antioxidant properties'], cons: ['Not commonly eaten raw'] },
+            { name: 'Raspberry', pros: ['High in fiber', 'Good for heart health'], cons: ['Can be expensive'] },
+            { name: 'Strawberry', pros: ['High in vitamin C', 'Good for heart health'], cons: ['Short shelf life'] },
+            { name: 'Tomato', pros: ['Rich in lycopene', 'Low in calories'], cons: ['Often classified as a vegetable'] },
+            { name: 'Ugli fruit', pros: ['Unique flavor', 'High in vitamin C'], cons: ['Difficult to find'] },
+            { name: 'Vaccinium', pros: ['Rich in antioxidants', 'Supports urinary tract health'], cons: ['Limited availability'] },
+            { name: 'Watermelon', pros: ['Hydrating', 'Low in calories'], cons: ['High in sugar'] },
+            { name: 'Xigua', pros: ['High in vitamins', 'Very refreshing'], cons: ['Seasonal'] },
+            { name: 'Yellow passion fruit', pros: ['Rich in nutrients', 'Unique taste'], cons: ['Can be expensive'] },
+            { name: 'Zinfandel grapes', pros: ['Low in calories', 'High in antioxidants'], cons: ['Limited growth area'] },
+        ];
+
+        function renderFruits() {
+            const container = document.getElementById('fruit-container');
+            fruits.forEach(fruit => {
+                const card = document.createElement('div');
+                card.classList.add('fruit-card');
+                card.innerHTML = `<div class='fruit-name'>${fruit.name}</div><div class='pros'><strong>Pros:</strong> ${fruit.pros.join(', ')}</div><div class='cons'><strong>Cons:</strong> ${fruit.cons.join(', ')}</div>`;
+                container.appendChild(card);
+            });
+        }
+
+        window.onload = renderFruits;
+    </script>
+</body>
+</html>

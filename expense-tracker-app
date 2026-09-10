@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        input, select {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            background-color: #28a745;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .expense-list {
+            list-style: none;
+            padding: 0;
+        }
+        .expense-item {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "expense-tracker-app",
+  "description": "An easy-to-use application for tracking and managing personal expenses.",
+  "width": 600,
+  "height": 400,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Streamlit application for an expense tracker app. It should include features like adding new expenses, viewing a list of expenses, categorizing expenses, and generating reports. Additionally, include a Dockerfile for containerization.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        <form id="expenseForm">
+            <input type="text" id="expenseName" placeholder="Expense Name" required />
+            <input type="number" id="expenseAmount" placeholder="Amount" required />
+            <select id="expenseCategory">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit">Add Expense</button>
+        </form>
+        <ul id="expenseList" class="expense-list"></ul>
+    </div>
+    <script>
+        document.getElementById('expenseForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            addExpense();
+        });
+
+        let expenses = [];
+
+        function addExpense() {
+            const name = document.getElementById('expenseName').value;
+            const amount = Number(document.getElementById('expenseAmount').value);
+            const category = document.getElementById('expenseCategory').value;
+            if (name && amount > 0) {
+                const expense = { name, amount, category };
+                expenses.push(expense);
+                updateExpenseList();
+                clearForm();
+            } else {
+                alert('Please provide valid expense details.');
+            }
+        }
+
+        function updateExpenseList() {
+            const expenseList = document.getElementById('expenseList');
+            expenseList.innerHTML = '';
+            expenses.forEach((expense, index) => {
+                const li = document.createElement('li');
+                li.className = 'expense-item';
+                li.innerHTML = `<span>${expense.name} - $${expense.amount.toFixed(2)} (${expense.category})</span>`;
+                expenseList.appendChild(li);
+            });
+        }
+
+        function clearForm() {
+            document.getElementById('expenseName').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('expenseCategory').value = 'Food';
+        }
+    </script>
+</body>
+</html>
