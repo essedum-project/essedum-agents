@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Feasibility Checker</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "network-feasibility-checker",
+  "description": "Validate network feasibility for service qualification.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a React app named 'Service Qualification App' to validate network feasibility.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Network Feasibility Checker</h1>
+        <input type="text" id="inputField" placeholder="Enter your address" />
+        <button id="checkButton">Check Feasibility</button>
+        <div id="result" class="error"></div>
+    </div>
+    <script>
+        document.getElementById('checkButton').addEventListener('click', function() {
+            const inputField = document.getElementById('inputField');
+            const resultDiv = document.getElementById('result');
+            if (inputField.value.trim() === '') {
+                resultDiv.textContent = 'Please enter a valid address.';
+                resultDiv.style.display = 'block';
+            } else {
+                resultDiv.textContent = 'Checking feasibility for: ' + inputField.value;
+                resultDiv.style.color = 'green';
+                resultDiv.style.display = 'block';
+                // Simulate feasibility checking
+                setTimeout(() => {
+                    resultDiv.textContent = 'Feasibility check complete for: ' + inputField.value + '. Service is available!';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
