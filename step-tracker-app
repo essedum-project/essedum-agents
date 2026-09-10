@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Tracker App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .steps-display {
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #555;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "step-tracker-app",
+  "description": "Step Tracker app that tracks user steps with mock data and UI.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+## Product Requirements Document (PRD) for Step Tracker App
+
+### Overview
+Create a Step Tracker app that tracks user steps with mock data and UI.
+
+### Features
+- Track the total number of steps.
+- Display total steps in a clear and easy-to-read format.
+- Use a button to increment steps by 100 for demonstration purposes.
+- Responsive design for good user experience across different devices.
+
+### Error Handling
+- Basic error handling implemented through consistent feedback in the UI.
+
+### Technology Stack
+- Vanilla JavaScript
+- HTML5 and CSS3 for layout and design
+
+### Future Enhancements
+- Consider connecting to a real step tracking API.
+- Allow user input for customizable step increments.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Step Tracker</h1>
+        <div class="steps-display" id="stepsDisplay">Total Steps: 0</div>
+        <button id="stepButton">Add 100 Steps</button>
+        <footer>Mock data for demonstration purposes</footer>
+    </div>
+    <script>
+        let totalSteps = 0;
+        const stepsDisplay = document.getElementById('stepsDisplay');
+        const stepButton = document.getElementById('stepButton');
+
+        stepButton.addEventListener('click', () => {
+            totalSteps += 100;
+            stepsDisplay.textContent = `Total Steps: ${totalSteps}`;
+        });
+    </script>
+</body>
+</html>
