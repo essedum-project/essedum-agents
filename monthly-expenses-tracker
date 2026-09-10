@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Expenses Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .total {
+            font-weight: bold;
+            background-color: #e7f7e7;
+        }
+        @media (max-width: 600px) {
+            table {
+                font-size: 14px;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "monthly-expenses-tracker",
+  "description": "Track monthly expenses for the entire year with mock data visualization.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create an Expense Tracker app that tracks monthly expenses for a year using mock data.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Monthly Expenses Tracker</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Expense</th>
+                </tr>
+            </thead>
+            <tbody id="expense-table">
+                <!-- Rows will be inserted here dynamically -->
+            </tbody>
+            <tfoot>
+                <tr class="total">
+                    <td>Total:</td>
+                    <td id="total-expense">$0</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <script>
+        (function() {
+            const expenses = [
+                { month: 'January', amount: 200 },
+                { month: 'February', amount: 150 },
+                { month: 'March', amount: 300 },
+                { month: 'April', amount: 250 },
+                { month: 'May', amount: 400 },
+                { month: 'June', amount: 350 },
+                { month: 'July', amount: 450 },
+                { month: 'August', amount: 500 },
+                { month: 'September', amount: 300 },
+                { month: 'October', amount: 200 },
+                { month: 'November', amount: 300 },
+                { month: 'December', amount: 400 }
+            ];
+
+            const table = document.getElementById('expense-table');
+            const totalExpenseEl = document.getElementById('total-expense');
+            let total = 0;
+
+            expenses.forEach(expense => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${expense.month}</td><td>$${expense.amount}</td>`;
+                table.appendChild(row);
+                total += expense.amount;
+            });
+
+            totalExpenseEl.innerText = `$${total}`;
+        })();
+    </script>
+</body>
+</html>

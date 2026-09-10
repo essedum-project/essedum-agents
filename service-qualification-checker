@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Qualification Checker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "service-qualification-checker",
+  "description": "Validate network feasibility for service qualifications.",
+  "width": 500,
+  "height": 400,
+  "resizable": true,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a React app named 'Service Qualification App' that validates network feasibility.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Service Qualification Checker</h1>
+        <input type="text" id="addressInput" placeholder="Enter your address" />
+        <button id="checkButton">Check Feasibility</button>
+        <div class="result" id="result"></div>
+    </div>
+    <script>
+        document.getElementById('checkButton').addEventListener('click', function() {
+            const address = document.getElementById('addressInput').value;
+            const resultDiv = document.getElementById('result');
+            
+            if (!address) {
+                resultDiv.innerHTML = '<p style="color: red;">Please enter a valid address.</p>'; 
+                return;
+            }
+            
+            // Simulating a network feasibility check
+            // In a real app, an API call would be made here
+            const feasibleAddresses = ['123 Main St', '456 Elm St', '789 Maple Ave'];
+            const isFeasible = feasibleAddresses.includes(address);
+            
+            if (isFeasible) {
+                resultDiv.innerHTML = '<p style="color: green;">Service is available at this address.</p>'; 
+            } else {
+                resultDiv.innerHTML = '<p style="color: red;">Service is not available at this address.</p>'; 
+            }
+        });
+    </script>
+</body>
+</html>
