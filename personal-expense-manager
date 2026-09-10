@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Manager</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            text-align: center;
+            position: fixed;
+            top: 0;
+        }
+        main {
+            margin-top: 60px;
+            width: 90%;
+            max-width: 800px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            margin: 0;
+        }
+        .dashboard {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .form-section {
+            margin-top: 20px;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        @media (max-width: 600px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .dashboard > div {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "personal-expense-manager",
+  "description": "Track your expenses, income, and manage your budget easily.",
+  "width": 800,
+  "height": 600,
+  "resizable": true,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Streamlit application for an expense tracker. The app should include features such as: 1) User authentication (signup/login), 2) Dashboard displaying total expenses, income, and balance, 3) Form to add new expenses (category, amount, date, notes), 4) Ability to edit and delete expenses, 5) Visualizations for expense trends over time, 6) Export functionality (CSV or Excel), 7) User settings to manage categories and budget alerts.
+  </script>
+</head>
+<body>
+    <header>
+        <h1>Personal Expense Manager</h1>
+    </header>
+    <main>
+        <section class="dashboard">
+            <div>Total Expenses: $<span id="total-expenses">0</span></div>
+            <div>Total Income: $<span id="total-income">0</span></div>
+            <div>Balance: $<span id="balance">0</span></div>
+        </section>
+        <section class="form-section">
+            <h2>Add New Expense</h2>
+            <form id="expense-form">
+                <input type="text" id="category" placeholder="Category" required />
+                <input type="number" id="amount" placeholder="Amount" required />
+                <input type="date" id="date" required />
+                <textarea id="notes" placeholder="Notes"></textarea>
+                <button type="submit" class="button">Add Expense</button>
+            </form>
+        </section>
+        <section class="expense-list">
+            <h2>Expenses</h2>
+            <ul id="expense-items"></ul>
+        </section>
+        <script>
+            const expenseForm = document.getElementById('expense-form');
+            const totalExpensesElement = document.getElementById('total-expenses');
+            const totalIncomeElement = document.getElementById('total-income');
+            const balanceElement = document.getElementById('balance');
+            const expenseItemsElement = document.getElementById('expense-items');
+            let totalExpenses = 0;
+            let totalIncome = 0;
+            const expenses = [];
+
+            expenseForm.onsubmit = function(event) {
+                event.preventDefault();
+                const category = document.getElementById('category').value;
+                const amount = parseFloat(document.getElementById('amount').value);
+                const date = document.getElementById('date').value;
+                const notes = document.getElementById('notes').value;
+
+                if (amount < 0) {
+                    alert('Amount cannot be negative.');
+                    return;
+                }
+
+                const expense = {category, amount, date, notes};
+                expenses.push(expense);
+                totalExpenses += amount;
+                updateDashboard();
+                renderExpenses();
+                expenseForm.reset();
+            };
+
+            function updateDashboard() {
+                totalExpensesElement.innerText = totalExpenses.toFixed(2);
+                balanceElement.innerText = (totalIncome - totalExpenses).toFixed(2);
+            }
+
+            function renderExpenses() {
+                expenseItemsElement.innerHTML = '';
+                expenses.forEach((expense, index) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `${expense.date} - ${expense.category}: $${expense.amount} <button onclick='deleteExpense(${index})'>Delete</button>`;
+                    expenseItemsElement.appendChild(li);
+                });
+            }
+
+            window.deleteExpense = function(index) {
+                totalExpenses -= expenses[index].amount;
+                expenses.splice(index, 1);
+                updateDashboard();
+                renderExpenses();
+            };
+        </script>
+    </main>
+</body>
+</html>
