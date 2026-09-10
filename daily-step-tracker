@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Step Tracker</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input[type='number'] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .log {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "daily-step-tracker",
+  "description": "A simple app to log daily steps and track progress over time.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a step tracker app.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Step Tracker</h1>
+        <input type="number" id="stepsInput" placeholder="Enter steps today" min="0">
+        <button id="logStepsBtn">Log Steps</button>
+        <div class="log" id="stepsLog"></div>
+    </div>
+    <script>
+        const logStepsBtn = document.getElementById('logStepsBtn');
+        const stepsInput = document.getElementById('stepsInput');
+        const stepsLog = document.getElementById('stepsLog');
+
+        let totalSteps = 0;
+
+        logStepsBtn.addEventListener('click', () => {
+            const steps = parseInt(stepsInput.value);
+            if (isNaN(steps) || steps < 0) {
+                alert('Please enter a valid number of steps.');
+                return;
+            }
+            totalSteps += steps;
+            const logEntry = document.createElement('div');
+            logEntry.textContent = `Logged: ${steps} steps`;
+            stepsLog.appendChild(logEntry);
+            stepsInput.value = '';
+            updateTotalSteps();
+        });
+
+        function updateTotalSteps() {
+            const totalEntry = document.createElement('div');
+            totalEntry.textContent = `Total Steps: ${totalSteps}`;
+            if (stepsLog.children.length > 1) {
+                // Remove the previous total entry if it exists
+                stepsLog.removeChild(stepsLog.lastChild);
+            }
+            stepsLog.appendChild(totalEntry);
+        }
+    </script>
+</body>
+</html>

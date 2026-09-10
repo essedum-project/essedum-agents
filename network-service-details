@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>Network Service Details</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "network-service-details",
+  "description": "Display service details of a network using mock data.",
+  "width": 600,
+  "height": 400,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Build a React app named 'service app' that will provide service details of a network using mock data.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Network Service Details</h1>
+        <ul id="service-list"></ul>
+        <div class="error" id="error-message"></div>
+    </div>
+    <script>
+        const mockData = [
+            { service: 'Internet', provider: 'ISP A', status: 'Active' },
+            { service: 'Phone', provider: 'ISP B', status: 'Inactive' },
+            { service: 'Cable TV', provider: 'ISP C', status: 'Active' },
+            { service: 'Streaming', provider: 'ISP A', status: 'Active' }
+        ];
+
+        function renderServices(data) {
+            const serviceList = document.getElementById('service-list');
+            data.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.service} - Provider: ${item.provider} - Status: ${item.status}`;
+                serviceList.appendChild(li);
+            });
+        }
+
+        function handleError() {
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.textContent = 'Failed to load service details.';
+        }
+
+        // Simulate fetching data
+        try {
+            // In a real app, this would be a fetch call 
+            if (mockData.length === 0) throw new Error('No services available');
+            renderServices(mockData);
+        } catch (error) {
+            handleError();
+        }
+    </script>
+</body>
+</html>
