@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Station</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .app-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            padding: 20px;
+            width: 400px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        input {
+            padding: 10px;
+            width: calc(100% - 22px);
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .weather-info {
+            margin-top: 20px;
+            display: none;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "weather-station",
+  "description": "Check current weather conditions and forecasts with mock data.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Build a Weather Checker application using Node.js and React.js. Use mock data for weather information. Create all necessary files for the application, including a Dockerfile for containerization.
+  </script>
+</head>
+<body>
+    <div class="app-container">
+        <h1>Weather Station</h1>
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button id="checkWeather">Check Weather</button>
+        <div id="weatherInfo" class="weather-info"></div>
+    </div>
+    <script>
+        document.getElementById('checkWeather').addEventListener('click', function() {
+            const city = document.getElementById('cityInput').value;
+            const weatherData = getMockWeatherData(city);
+            const weatherInfoDiv = document.getElementById('weatherInfo');
+
+            if (!city) {
+                weatherInfoDiv.innerText = 'Please enter a city name.';
+                weatherInfoDiv.style.display = 'block';
+                return;
+            }
+
+            if (weatherData) {
+                weatherInfoDiv.innerText = `Weather in ${city}: \nTemperature: ${weatherData.temperature}°C \nCondition: ${weatherData.condition}`;
+                weatherInfoDiv.style.display = 'block';
+            } else {
+                weatherInfoDiv.innerText = 'Weather data not available for this city.';
+                weatherInfoDiv.style.display = 'block';
+            }
+        });
+
+        function getMockWeatherData(city) {
+            const mockData = {
+                "london": { "temperature": 15, "condition": "Cloudy" },
+                "paris": { "temperature": 20, "condition": "Sunny" },
+                "new york": { "temperature": 25, "condition": "Rainy" }
+            };
+            return mockData[city.toLowerCase()] || null;
+        }
+    </script>
+</body>
+</html>

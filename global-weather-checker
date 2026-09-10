@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather Checker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .weather-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .weather-info div {
+            flex: 1;
+            margin: 0 10px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "global-weather-checker",
+  "description": "Check weather conditions and forecasts using mock data.",
+  "width": 600,
+  "height": 400,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Build a weather checker application using Node.js and React.js with mock data. Create all necessary files, including a Dockerfile.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Global Weather Checker</h1>
+        <input type="text" id="city-input" placeholder="Enter city name" />
+        <button id="check-weather">Check Weather</button>
+        <div class="weather-info" id="weather-info" style="display:none;">
+            <div>
+                <h2>Temperature:</h2>
+                <p id="temperature"></p>
+            </div>
+            <div>
+                <h2>Condition:</h2>
+                <p id="condition"></p>
+            </div>
+            <div>
+                <h2>Humidity:</h2>
+                <p id="humidity"></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('check-weather').addEventListener('click', function() {
+            const city = document.getElementById('city-input').value;
+            if (!city) {
+                alert('Please enter a city name.');
+                return;
+            }
+            // Mock data response
+            const mockWeatherData = {
+                "New York": { temperature: "15°C", condition: "Sunny", humidity: "56%" },
+                "Los Angeles": { temperature: "23°C", condition: "Clear", humidity: "40%" },
+                "Chicago": { temperature: "10°C", condition: "Cloudy", humidity: "70%" },
+                "Houston": { temperature: "27°C", condition: "Rainy", humidity: "80%" }
+            };
+            const weather = mockWeatherData[city];
+            if (weather) {
+                document.getElementById('temperature').innerText = weather.temperature;
+                document.getElementById('condition').innerText = weather.condition;
+                document.getElementById('humidity').innerText = weather.humidity;
+                document.getElementById('weather-info').style.display = 'flex';
+            } else {
+                alert('City not found. Please try another.');
+            }
+        });
+    </script>
+</body>
+</html>

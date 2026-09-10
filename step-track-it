@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Track It</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin: 0;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 400px;
+            width: 100%;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #007bff;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .stats {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "step-track-it",
+  "description": "Track your daily steps, set goals, and view statistics over time with ease.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Step Tracker app using React. The app should allow users to track their daily step count, view statistics over time, set goals, and receive notifications when they reach those goals. It should have a clean and user-friendly interface that displays step counts, a history of steps taken, and a feature to integrate with fitness tracking devices if possible.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Step Tracker</h1>
+        <input type="number" id="stepCount" placeholder="Enter steps for today" />
+        <button onclick="addSteps()">Add Steps</button>
+        <div class="stats">
+            <h2>Total Steps: <span id="totalSteps">0</span></h2>
+            <h2>Goal: <span id="stepGoal">10000</span></h2>
+            <h2 id="goalNotification" style="color: green; display: none;"></h2>
+        </div>
+    </div>
+    <script>
+        let totalSteps = 0;
+        const stepGoal = 10000;
+
+        function addSteps() {
+            const input = document.getElementById('stepCount');
+            const steps = parseInt(input.value);
+            if (isNaN(steps) || steps < 0) {
+                alert('Please enter a valid number of steps.');
+                return;
+            }
+
+            totalSteps += steps;
+            document.getElementById('totalSteps').innerText = totalSteps;
+            input.value = '';
+
+            if (totalSteps >= stepGoal) {
+                document.getElementById('goalNotification').innerText = 'Congratulations! Goal reached!';
+                document.getElementById('goalNotification').style.display = 'block';
+            } else {
+                document.getElementById('goalNotification').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Qualification App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "service-qualification-app",
+  "description": "An interactive tool to assess and qualify network service options.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a network application named 'Service Qualification App' using Node.js and React.js. The app will include mock data functionality and generate all necessary files, including a Dockerfile.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Service Qualification App</h1>
+        <p>Enter your requirements for network service qualification:</p>
+        <textarea id="requirements" placeholder="Describe your network requirements here..."></textarea>
+        <button id="submitBtn">Check Qualification</button>
+        <p id="result" style="margin-top: 20px;"></p>
+    </div>
+    <script>
+        document.getElementById('submitBtn').onclick = function() {
+            const requirements = document.getElementById('requirements').value;
+            const resultElement = document.getElementById('result');
+            if (!requirements.trim()) {
+                resultElement.textContent = 'Error: Please enter your requirements!';
+                resultElement.style.color = 'red';
+                return;
+            }
+            // Mock Data
+            const mockData = [
+                'Qualification A: Good match for high bandwidth.',
+                'Qualification B: Suitable for low latency requirements.',
+                'Qualification C: Best for stable connections.'
+            ];
+            const randomIndex = Math.floor(Math.random() * mockData.length);
+            resultElement.textContent = mockData[randomIndex];
+            resultElement.style.color = 'green';
+        };
+    </script>
+</body>
+</html>
