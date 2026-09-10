@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Advantage Display</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f1f1f1;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin: 10px 0;
+        }
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .benefit {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            flex: 1 1 200px;
+            max-width: 300px;
+            padding: 15px;
+        }
+        .button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 10px 15px;
+            text-align: center;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .button:hover {
+            background-color: #218838;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "network-advantage-display",
+  "description": "Explore the advantages of networks with features and interactive content.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a React app named 'Network Benefits App' that will highlight the benefits of networks with relevant features and functionality.
+  </script>
+</head>
+<body>
+    <header>
+        <h1>Network Advantage Display</h1>
+        <p>Discover the benefits of networks and how they can enhance your life.</p>
+    </header>
+    <div class="content" id="benefitContainer"></div>
+    <script>
+        const benefits = [
+            { title: 'Access to Information', description: 'Networks provide vast amounts of information at your fingertips.' },
+            { title: 'Social Connectivity', description: 'Stay connected with family and friends across the globe.' },
+            { title: 'Enhanced Collaboration', description: 'Work together seamlessly with team members in real-time.' },
+            { title: 'Business Opportunities', description: 'Leverage networks to identify new markets and customers.' }
+        ];
+
+        const benefitContainer = document.getElementById('benefitContainer');
+
+        function createBenefitCard(benefit) {
+            const card = document.createElement('div');
+            card.className = 'benefit';
+            card.innerHTML = `<h2>${benefit.title}</h2><p>${benefit.description}</p><button class='button'>Learn More</button>`;
+            return card;
+        }
+
+        function populateBenefits() {
+            try {
+                benefits.forEach(benefit => {
+                    const card = createBenefitCard(benefit);
+                    benefitContainer.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error populating benefits:', error);
+            }
+        }
+
+        populateBenefits();
+    </script>
+</body>
+</html>

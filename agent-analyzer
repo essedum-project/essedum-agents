@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Analyzer</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 80%;
+            max-width: 800px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .agent-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+            padding: 15px;
+        }
+        .pros, .cons {
+            list-style: none;
+            padding: 0;
+        }
+        .pros {
+            color: green;
+        }
+        .cons {
+            color: red;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "agent-analyzer",
+  "description": "Analyze market-friendly agents with pros and cons using mock data.",
+  "width": 800,
+  "height": 600,
+  "resizable": true,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a basic React app that analyzes market-friendly agents and provides pros and cons using mock data.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Agent Analyzer</h1>
+        <div id="agents-content"></div>
+        <button id="load-agents">Load Agents</button>
+    </div>
+    <script>
+        const agents = [
+            { name: 'Agent A', pros: ['Experienced', 'Good Network'], cons: ['High Fees', 'Limited Availability'] },
+            { name: 'Agent B', pros: ['Low Fees', 'Responsive'], cons: ['Less Experienced'] },
+            { name: 'Agent C', pros: ['Highly Recommended', 'Great Negotiator'], cons: [] },
+        ];
+
+        document.getElementById('load-agents').addEventListener('click', () => {
+            const contentDiv = document.getElementById('agents-content');
+            contentDiv.innerHTML = '';
+
+            agents.forEach(agent => {
+                const agentCard = document.createElement('div');
+                agentCard.classList.add('agent-card');
+                agentCard.innerHTML = `<h3>${agent.name}</h3>`;
+
+                const prosList = agent.pros.length > 0 ? `<ul class="pros">${agent.pros.map(pro => `<li>${pro}</li>`).join('')}</ul>` : '<p>No pros available</p>';
+                const consList = agent.cons.length > 0 ? `<ul class="cons">${agent.cons.map(cons => `<li>${cons}</li>`).join('')}</ul>` : '<p>No cons available</p>';
+
+                agentCard.innerHTML += prosList + consList;
+                contentDiv.appendChild(agentCard);
+            });
+        });
+    <\/script>
+</body>
+</html>
