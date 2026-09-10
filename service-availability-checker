@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Availability Checker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        label, input, button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: 700;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "service-availability-checker",
+  "description": "An app to check the availability of services in your area.",
+  "width": 400,
+  "height": 300,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Service Qualification Assistant app that checks service availability.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Service Availability Checker</h1>
+        <label for="address">Enter your address:</label>
+        <input type="text" id="address" placeholder="123 Main St" required>
+        <button id="checkButton">Check Availability</button>
+        <div class="result" id="result" hidden></div>
+    </div>
+    <script>
+        document.getElementById('checkButton').addEventListener('click', function() {
+            const address = document.getElementById('address').value;
+            const resultDiv = document.getElementById('result');
+            resultDiv.hidden = true;
+            if (address.trim() === '') {
+                alert('Please enter a valid address.');
+                return;
+            }
+            // Simulating a service check (replace with real API in production)
+            const availableServices = ['Internet', 'Cable', 'Phone']; // Example of services
+            const randomIndex = Math.floor(Math.random() * availableServices.length);
+            const resultMessage = `Service available at ${address}: ${availableServices[randomIndex]}`;
+            resultDiv.textContent = resultMessage;
+            resultDiv.hidden = false;
+        });
+    </script>
+</body>
+</html>
