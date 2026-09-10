@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Benefits Showcase</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        h1 {
+            text-align: center;
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+        }
+        section {
+            padding: 20px;
+        }
+        .benefit {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        .chart {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .chart div {
+            width: 100px;
+            height: 200px;
+            margin: 0 10px;
+            background: #007bff;
+            position: relative;
+        }
+        .chart div span {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "network-benefit-showcase",
+  "description": "Explore five key benefits of networks with visual examples.",
+  "width": 1200,
+  "height": 800,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Streamlit app that displays five benefits of networks using mock data. The app should include visualizations or examples to illustrate each benefit clearly. It should have an attractive and user-friendly interface.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Network Benefits Showcase</h1>
+        <section>
+            <div class="benefit">
+                <h2>1. Improved Communication</h2>
+                <p>Networking allows for seamless communication across various platforms.</p>
+                <div class="chart">
+                    <div>
+                        <span>80%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="benefit">
+                <h2>2. Resource Sharing</h2>
+                <p>Networks enable sharing of resources which can lead to cost savings and efficiency.</p>
+                <div class="chart">
+                    <div style="height: 150px;"><span>60%</span></div>
+                    <div style="height: 100px;"><span>30%</span></div>
+                    <div style="height: 50px;"><span>10%</span></div>
+                </div>
+            </div>
+            <div class="benefit">
+                <h2>3. Enhanced Collaboration</h2>
+                <p>Collaboration is made easy through network platforms that connect teams and projects.</p>
+                <div class="chart">
+                    <div style="height: 170px;"><span>70%</span></div>
+                    <div style="height: 85px;"><span>35%</span></div>
+                </div>
+            </div>
+            <div class="benefit">
+                <h2>4. Increased Scalability</h2>
+                <p>Networks allow businesses to scale their operations more efficiently.</p>
+                <div class="chart">
+                    <div style="height: 120px;"><span>65%</span></div>
+                </div>
+            </div>
+            <div class="benefit">
+                <h2>5. Better Security</h2>
+                <p>Network systems often have improved security protocols that safeguard information.</p>
+                <div class="chart">
+                    <div style="height: 200px;"><span>90%</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script>
+        // Error handling example for future integrations
+        window.addEventListener('error', function (event) {
+            console.error('Error:', event.message);
+            alert('An error has occurred. Please refresh the page.');
+        });
+    </script>
+</body>
+</html>

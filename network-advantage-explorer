@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Advantage Explorer</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .section {
+            padding: 20px;
+            border-bottom: 1px solid #ececec;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .data-output {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            button {
+                font-size: 14px;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "network-advantage-explorer",
+  "description": "Explore the benefits of networks through interactive visualizations of mock data.",
+  "width": 800,
+  "height": 600,
+  "resizable": false,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+Create a Streamlit app that displays the benefits of networks using mock data. The app should include various sections highlighting the advantages of networks, such as collaboration, resource sharing, and communication. Users should be able to interact with different mock datasets to visualize these benefits.
+  </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Network Advantage Explorer</h1>
+        <div class="section" id="collaboration">
+            <h2>Collaboration</h2>
+            <p>Click the button below to explore the collaboration benefits of networks.</p>
+            <button onclick="showData('collaboration')">Show Collaboration Data</button>
+            <div class="data-output" id="collaboration-data"></div>
+        </div>
+        <div class="section" id="resource-sharing">
+            <h2>Resource Sharing</h2>
+            <p>Click the button below to visualize resource sharing advantages.</p>
+            <button onclick="showData('resource-sharing')">Show Resource Sharing Data</button>
+            <div class="data-output" id="resource-sharing-data"></div>
+        </div>
+        <div class="section" id="communication">
+            <h2>Communication</h2>
+            <p>Click the button below to uncover communication benefits of networks.</p>
+            <button onclick="showData('communication')">Show Communication Data</button>
+            <div class="data-output" id="communication-data"></div>
+        </div>
+    </div>
+    <script>
+        function showData(section) {
+            const data = {
+                collaboration: 'Increased efficiency through teamwork, enabling faster project completion.',
+                'resource-sharing': 'Access to shared tools and materials reduces costs and improves productivity.',
+                communication: 'Enhanced communication leads to better decision-making and problem resolution.',
+            };
+
+            document.getElementById(section + '-data').innerText = data[section];
+        }
+    </script>
+</body>
+</html>
