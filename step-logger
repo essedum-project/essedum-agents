@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Step Logger</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    form { margin-top: 20px; }
+    input, button { padding: 5px; margin: 5px 0; }
+    button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+  </style>
+  
+  
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "step-logger",
+  "description": "Displays daily step counts for 7 days with a form to add new step data.",
+  "width": 800,
+  "height": 600,
+  "resizable": true,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+</head>
+<body>
+  <h1>Step Logger</h1>
+  <table id="stepTable">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Steps</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+    </tbody>
+  </table>
+  <form id="stepForm">
+    <label for="steps">Enter steps for today:</label>
+    <input type="number" id="steps" required>
+    <button type="submit">Add Steps</button>
+  </form>
+
+  <script>
+    const initialData = [
+      { day: "Day 1", steps: 5000 },
+      { day: "Day 2", steps: 4500 },
+      { day: "Day 3", steps: 6000 },
+      { day: "Day 4", steps: 4000 },
+      { day: "Day 5", steps: 5500 },
+      { day: "Day 6", steps: 6200 },
+      { day: "Day 7", steps: 5200 }
+    ];
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      initialData.forEach(data => {
+        const row = tbody.insertRow();
+        row.insertCell(0).textContent = data.day;
+        row.insertCell(1).textContent = data.steps;
+      });
+    }
+
+    renderTable();
+
+    document.getElementById('stepForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const steps = parseInt(document.getElementById('steps').value);
+      if (steps < 0) {
+        alert('Steps must be a non-negative number');
+        return;
+      }
+
+      initialData.push({ day: `Day ${initialData.length + 1}`, steps });
+      renderTable();
+      document.getElementById('steps').value = '';
+    });
+  </script>
+</body>
+</html>
